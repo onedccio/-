@@ -1,0 +1,6 @@
+{
+  "name": "随映轮播",
+  "description": "极简而强大的智能图片自动轮播、随机随映工具。支持自定义时间范围、顺序及不重复随机切换，完美适配单手控制与多屏幕投映。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
