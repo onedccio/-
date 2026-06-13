@@ -251,7 +251,7 @@ fun SlideshowScreen(
 
                         // Countdown Progress Pill Overlay floating top-right (offset to avoid overlapping with top bar buttons)
                         AnimatedVisibility(
-                            visible = controlsVisible,
+                            visible = true, // Always visible when full screen mode is active as per user requirements
                             enter = fadeIn() + expandIn(expandFrom = Alignment.TopEnd),
                             exit = fadeOut() + shrinkOut(shrinkTowards = Alignment.TopEnd),
                             modifier = Modifier
@@ -267,6 +267,7 @@ fun SlideshowScreen(
                                     uiState.settings.fixedIntervalSeconds
                                 },
                                 isPlaying = uiState.isPlaying,
+                                addTimeSeconds = uiState.settings.addTimeSeconds,
                                 onAddTime = { viewModel.addCountdownTime(uiState.settings.addTimeSeconds) }
                             )
                         }
@@ -402,6 +403,7 @@ fun SlideshowScreen(
                                         uiState.settings.fixedIntervalSeconds
                                     },
                                     isPlaying = uiState.isPlaying,
+                                    addTimeSeconds = uiState.settings.addTimeSeconds,
                                     onAddTime = { viewModel.addCountdownTime(uiState.settings.addTimeSeconds) }
                                 )
                             }
@@ -589,6 +591,7 @@ fun CountdownIndicatorPill(
     secondsRemaining: Int,
     totalDuration: Int,
     isPlaying: Boolean,
+    addTimeSeconds: Int = 10,
     onAddTime: (() -> Unit)? = null
 ) {
     // Pulse animation state for the glowing dot status light
@@ -647,7 +650,7 @@ fun CountdownIndicatorPill(
                         .background(Color(0xFF49454F))
                 )
                 Spacer(modifier = Modifier.width(12.dp))
-                // Add 10s button
+                // Dynamic Add seconds button
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
@@ -658,7 +661,7 @@ fun CountdownIndicatorPill(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "+10秒",
+                        text = "+${addTimeSeconds}秒",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFEADBFF)
